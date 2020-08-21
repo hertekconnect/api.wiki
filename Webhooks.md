@@ -25,6 +25,10 @@ TODO: Definitive webhook payload has not yet been determined.
 
 In the REST API you will see each webhook has an `events` attribute. We will keep track of each attempt to deliver a webhook notification and store the results of that as `events`. The event does not include the original notification, but it will show if the HTTP POST request was successful or not, and provide some additional information that can help you troubleshoot any issues you might have. 
 
+# Webhook API
+
+The Hertek Connect REST API for webhook is described in excruciating detail at [TODO](#). 
+
 # When things go wrong
 
 Although webhook notifications are very robust, it may happen that a notification cannot be delivered to your endpoint. To manage this risk, we've implemented two counter measures:
