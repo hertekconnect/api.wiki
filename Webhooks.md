@@ -29,6 +29,10 @@ In the REST API you will see each webhook has an `events` attribute. We will kee
 
 The Hertek Connect REST API for webhook is described in excruciating detail at [TODO](#). 
 
+# Testing webhooks
+
+To facilitate testing of your webhook endpoint, we provide an endpoint in the Hertek Connect REST API that will trigger a test notification on the specified webhook. You can use this in combination with [HookBin](https://hookbin.com) to give webhooks a first try. 
+
 # When things go wrong
 
 Although webhook notifications are very robust, it may happen that a notification cannot be delivered to your endpoint. To manage this risk, we've implemented two counter measures:
