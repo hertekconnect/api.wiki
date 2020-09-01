@@ -2,40 +2,51 @@ Hertek Connect is largely _event driven_. This means you don't have to poll for 
 
 # Webhook
 
-A webhook is a notification that is delivered to you through an HTTP endpoint you supply. You can manage these endpoints per installation through the Hertek Connect API. That way you can programatically enable/disable endpoints as you see fit. 
+A webhook is a notification that is delivered to you through an HTTPS endpoint you supply. You can manage these endpoints per installation through the Hertek Connect API. That way you can programmatically enable/disable endpoints as you see fit. 
 
 When an event happens, we'll post a message in JSON to the URL endpoint you defined. 
 
-If you want to give these notification a try without creating a webhook endpoint just yet, we can recommend [HookBin](https://hookbin.com). HookBin allows you to receive webhook notifications. Make sure to create a **private** HookBin, as your notifications may contain sensitive information about your installation and elements. 
+## Managing webhooks
+
+You can manage your webhooks through the Connect Link REST API. This makes it easy to manage webhooks from your own software. You can 
+find details information about this REST API in the Hertek Connect Link API Specification.
 
  * TODO: Link to definitive Hertek Connect Webhook API docs
 
-Hertek Connect provides a REST API to manager your webhooks. They're defined per installation. If you want to receive notifications for multiple installations, you need to create a webhook for each of them. Additionally, webhooks are scoped to your account. This means you will not see the webhooks defined by any other integrator account on that same installation.
+## Security
 
-Each webhook contains an `endpoint`, which should be a valid URL. It may include URL parameters if necessary. When we fire a notification, we will perform an HTTP POST request to this URL with a JSON body containing the notification:
+Security is important. There are two things to keep in mind when developing webhook endpoints:
 
-TODO: Definitive webhook payload has not yet been determined.
+ 1. You _must_ use a SSL/TLS secured endpoint. Unencrypted HTTP endpoints are not supported. 
+ 2. You can specify your own `token` for each webhook you create. This token will be sent with each request as bearer token. This means you will see an HTTP Header like: `Authorization: bearer <your token>`. It's highly recommended that you validate this token when you receive a notification. 
+
+## Payload
+
+The body of the POST request to your endpoint will contain a JSON encoded payload with the following format and data:
 
 ```json
 {
+  "installation_id": 3,
+  "installation_connect_id": "000123456",
+  "zone_id": 42,
+  "element_id": 736
+  # Note: this is not final yet.
 }
 ```
 
+## Testing
+
+If you want to give these notification a try without creating a webhook endpoint just yet, we can recommend [HookBin](https://hookbin.com). HookBin allows you to receive webhook notifications and log the data contained in it. Make sure to create a **private** HookBin, as your notifications may contain sensitive information about your installation and elements. 
+
+Hertek Connect provides a REST API to manager your webhooks. They're defined per installation. If you want to receive notifications for multiple installations, you need to create a webhook for each of them. Additionally, webhooks are scoped to your account. This means you will not see the webhooks defined by any other integrator account on that same installation.
+
 # Webhook Events
 
-In the REST API you will see each webhook has an `events` attribute. We will keep track of each attempt to deliver a webhook notification and store the results of that as `events`. The event does not include the original notification, but it will show if the HTTP POST request was successful or not, and provide some additional information that can help you troubleshoot any issues you might have. 
-
-# Webhook API
-
-The Hertek Connect REST API for webhook is described in excruciating detail at [TODO](#). 
-
-# Testing webhooks
-
-To facilitate testing of your webhook endpoint, we provide an endpoint in the Hertek Connect REST API that will trigger a test notification on the specified webhook. You can use this in combination with [HookBin](https://hookbin.com) to give webhooks a first try. 
+In the REST API you will see each webhook has an `events` attribute. We will keep track of each attempt to deliver a webhook notification and store the results of that as `events`. The event does not include the original notification, but it will show if the HTTP request was successful or not, and provide some additional information that can help you troubleshoot any issues you might have. 
 
 # When things go wrong
 
-Although webhook notifications are very robust, it may happen that a notification cannot be delivered to your endpoint. To manage this risk, we've implemented two counter measures:
+Although webhook notifications are very robust, it may happen that a notification cannot be delivered to your endpoint. To mitigate this risk, we've implemented two counter measures:
 
- 1. We will retry delivering the webhook 3 times with an interval of a few seconds. Each of these attempts will be logged as an `event`. 
- 2. If, after 3 attempts, we are not successful in delivering the notification to your endpoint, we give up, and will sent out an email to the address associated with your integrator account about this issue. 
+ 1. We will retry delivering the webhook 5 times over the timespan of a few seconds.
+ 2. If, after 5 attempts, we are not successful in delivering the notification to your endpoint, we give up. We will log our attempts and sent out an email to the address associated with your integrator account about the issue. 
