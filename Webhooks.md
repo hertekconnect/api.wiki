@@ -26,7 +26,6 @@ The body of the POST request to your endpoint will contain a JSON encoded payloa
 
 ```json
 {
-{
   "element": {
     "id": 2545,
     "name": "KANTOOR 3.47",
