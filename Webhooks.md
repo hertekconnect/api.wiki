@@ -26,11 +26,50 @@ The body of the POST request to your endpoint will contain a JSON encoded payloa
 
 ```json
 {
-  "installation_id": 3,
-  "installation_connect_id": "000123456",
-  "zone_id": 42,
-  "element_id": 736
-  # Note: this is not final yet.
+{
+  "element": {
+    "id": 2545,
+    "name": "KANTOOR 3.47",
+    "status": "NORMAL",
+    "statusCategory": "DISABLEMENT",
+    "deviceType": "SWITCH (MONITORED)",
+    "node": 1,
+    "loop": 1,
+    "address": 24,
+    "subAddress": 0,
+    "analogValue": null,
+    "zoneId": 80,
+    "zoneNumber": 1,
+    "zoneName": "BEGANE GROND",
+    "installationId": 331
+  },
+  "zone": {
+    "id": 80,
+    "name": "BEGANE GROND",
+    "number": 1,
+    "statusCategory": "DISABLEMENT",
+    "nrOfElements": 116
+  },
+  "installation": {
+    "connectId": "000xxxxx",
+    "id": 331,
+    "name": "The Office",
+    "address": "Teststraat 1",
+    "postcode": "1234 RR",
+    "city": "Lutjebroek",
+    "usageFunction": "OFFICE",
+    "externalReference": "Basis gebouw 11223",
+    "statusCategory": "DISABLEMENT",
+    "serviceOrganisation": {
+      "name": "Onderhoudsorganisatie",
+      "id": 4
+    },
+    "customerOrganisation": {
+      "id": 10,
+      "name": "Klantorgansiatie"
+    }
+  },
+  "createdAt": "2020-09-03T14:01:07.298199Z"
 }
 ```
 
