@@ -4,3 +4,4 @@ Welcome to the Hertek Connect API Wiki.
 
  * [[Entities]]
  * [[Webhooks]]
+ * [[Rate Limiting]]
