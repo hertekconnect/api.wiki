@@ -6,7 +6,7 @@ The status is the current, specific `status` of the element, e.g. `DEVICE MISSIN
 
 Following is a list of `statusCategory` and the `status`es that are mapped to that category. This is a prioritized list (just like on the actual fire panel). This means that status categories higher on this list take precedence over lower items. If an installation has an element with `statusCategory: DIRTY` and another with `statusCategory: FIRE`, the installation status will be `FIRE`. 
 
-## `FIRE`
+## FIRE
 
  * `FIRE_ALARM`
  * `FIRE_EVACUATE`
@@ -30,7 +30,7 @@ Following is a list of `statusCategory` and the `status`es that are mapped to th
 
  * `PRE_ALARM`
 
-## `MALFUNCTION`
+## MALFUNCTION
 
  * `DEVICE MISSING`
  * `NEW DEVICE`
@@ -74,11 +74,11 @@ Following is a list of `statusCategory` and the `status`es that are mapped to th
  * `HIGH RESISTANCE FAULT`
  * `OUT OF PAPER`
 
-## `SUPERVISORY`
+## SUPERVISORY
 
  * `SUPERVISORY`
 
-## `DISABLEMENT`
+## DISABLEMENT
 
  * `GROUP_DISABLE`
  * `DEVICE DISABLE`
@@ -86,26 +86,26 @@ Following is a list of `statusCategory` and the `status`es that are mapped to th
  * `ZONE DISABLE`
 
 
-## `TEST`
+## TEST
 
  * `FIRE_TEST`
  * `LED TEST`
  * `FIRE ROUTING TEST`
 
-## `MAINTENANCE`
+## MAINTENANCE
 
  * `SERVICE_REQD`
 
-## `DIRTY`
+## DIRTY
 
  * `DEVICE DIRTY`
  * `SLIGHTLY DIRTY`
 
-## `UNKNOWN`
+## UNKNOWN
 
  * `UNKNOWN`
 
-## `NORMAL`
+## NORMAL
             
  * `NORMAL`
  * `RECORD`
