@@ -7,6 +7,7 @@ The status is the current, specific `status` of the element, e.g. `DEVICE MISSIN
 Following is a list of `statusCategory` and the `status`es that are mapped to that category. This is a prioritized list. This means that status categories higher on this list take precedence over lower items. If an installation has an element with `statusCategory: DIRTY` and another with `statusCategory: FIRE`, the installation status will be `FIRE`. 
 
 ## FIRE
+A fire alarm can be triggered by a detector or by someone pushing the "ontruiming" button on the fire panel. 
 
  * `FIRE_ALARM`
  * `FIRE_EVACUATE`
@@ -15,6 +16,7 @@ Following is a list of `statusCategory` and the `status`es that are mapped to th
  * `FIRE PROTECTION ACK`
 
 ## ALARM
+An alarm in this statusCategory is not a fire alarm, but is used for something else i.e. CO-detectors/ bomb / amok alarm (stay where you are) /Tornado
 
  * `ALARM 1`
  * `ALARM 2`
@@ -23,7 +25,7 @@ Following is a list of `statusCategory` and the `status`es that are mapped to th
  * `SECURITY_ALERT`
 
 ## VERIFYING
-Verifying is a status that can be created when verification is programmed in the fire panels to reduce nuisance. Verifying means a fire alarm with 4 minutes to verify, only the sounders in that area will sound. After 4 minutes, verifying becomes a real fire alarm, and all sounders in the system will sound. A verifying status can become a fire alarm earlier by a positive verification of a user, or by a second detector or multi sensor that also detects something. 
+Verifying is a status that can be created when verification is configured in the fire system to reduce nuisance. Verifying means a fire alarm with 4 minutes to verify, only the sounders in that area will sound. After 4 minutes, verifying becomes a real fire alarm, and all sounders in the system will sound. A verifying status can become a fire alarm within the 4 minutes: by a positive verification of a user, or by a second detector or multi sensor that also detects something. 
 
  * `VERIFYING`
 
@@ -33,6 +35,7 @@ A pre alarm is created when the detector value rises but does not clearly indica
  * `PRE_ALARM`
 
 ## MALFUNCTION
+There are different malfunction states possible. Each status says something specific about the element it applies to. For example "too high" can be a malfunction of a deviceType: battery. 
 
  * `DEVICE MISSING`
  * `NEW DEVICE`
@@ -77,10 +80,12 @@ A pre alarm is created when the detector value rises but does not clearly indica
  * `OUT OF PAPER`
 
 ## SUPERVISORY
+A supervisory warning is a warning outside of the fire system, i.e. water level of the connected sprinkler system is too low. The term Supervisory is obligatory for external systems. 
 
  * `SUPERVISORY`
 
 ## DISABLEMENT
+This statuscategory means that outputs, elements, groups of zones are disabled. It might look like the status of disabled elements are still functioning, but the fire system does not react to it or show this status. I.e. if an element with a malfunctioning status is disabled, the malfunction led on the fire panel goes off. If this element is enabled the malfunction status will appear again. In other words: when an element is disabled, it will retain its original `status`, but the `statusCategory` will be `DISABLEMENT` regardless.    
 
  * `GROUP_DISABLE`
  * `DEVICE DISABLE`
@@ -89,16 +94,19 @@ A pre alarm is created when the detector value rises but does not clearly indica
 
 
 ## TEST
+When the fire panel is put into test mode by a technician, fire alarms will appear as fire test alarms.
 
  * `FIRE_TEST`
  * `LED TEST`
  * `FIRE ROUTING TEST`
 
 ## MAINTENANCE
+Some fire systems are configured with a service request that is triggered on a specific date and time, when the Service date is exceeded. 
 
  * `SERVICE_REQD`
 
 ## DIRTY
+All detectors in the statusCategory dirty are polluted, and might need attention to prevent malfunction or unwanted/false fire alarms. XP95 detectors are dirty when they have an high analoge value, Discovery and Soteria detectors are dirty when they have reached the max. drift compensation, this means the detector has a few points left before creating an alarm. 
 
  * `DEVICE DIRTY`
  * `SLIGHTLY DIRTY`
