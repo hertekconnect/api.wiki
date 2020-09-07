@@ -23,10 +23,12 @@ Following is a list of `statusCategory` and the `status`es that are mapped to th
  * `SECURITY_ALERT`
 
 ## VERIFYING
+Verifying is a status that can be created when verification is programmed in the fire panels to reduce nuisance. Verifying means a fire alarm with 4 minutes to verify, only the sounders in that area will sound. After 4 minutes, verifying becomes a real fire alarm, and all sounders in the system will sound. A verifying status can become a fire alarm earlier by a positive verification of a user, or by a second detector or multi sensor that also detects something. 
 
  * `VERIFYING`
 
 ## PRE_ALARM
+A pre alarm is created when the detector value rises but does not clearly indicate fire (i.e. slowly developing fire)
 
  * `PRE_ALARM`
 
