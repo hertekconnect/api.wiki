@@ -80,7 +80,7 @@ There are different malfunction states possible. Each status says something spec
  * `OUT OF PAPER`
 
 ## SUPERVISORY
-A supervisory warning is a warning outside of the fire system, i.e. water level of the connected sprinkler system is too low. The term Supervisory is obligatory for external systems. 
+A supervisory warning is a warning outside of the fire system, i.e. water level of the connected sprinkler system is too low. Supervisory is a malfunction warning for external systems. 
 
  * `SUPERVISORY`
 
@@ -106,17 +106,19 @@ Some fire systems are configured with a service request that is triggered on a s
  * `SERVICE_REQD`
 
 ## DIRTY
-All detectors in the statusCategory dirty are polluted, and might need attention to prevent malfunction or unwanted/false fire alarms. XP95 detectors are dirty when they have an high analoge value, Discovery and Soteria detectors are dirty when they have reached the max. drift compensation, this means the detector has a few points left before creating an alarm. 
+All detectors in the statusCategory dirty are polluted, and might need attention to prevent malfunction or unwanted/false fire alarms. This statusCategory can be used for predictive maintenance. XP95 detectors are dirty when they have an high analoge value, Discovery and Soteria detectors are dirty when they have reached the max. drift compensation, this means the detector has a few points left before creating an alarm. 
 
  * `DEVICE DIRTY`
  * `SLIGHTLY DIRTY`
 
 ## UNKNOWN
-
+In the unlikely event that an unknown status appears, it will be flagged as unknown.
+ 
  * `UNKNOWN`
 
 ## NORMAL
-            
+The statuses below are all positioned in the statusCategory normal. When everything is working, the statusCategory will be normal. 
+           
  * `NORMAL`
  * `RECORD`
  * `RESET`
