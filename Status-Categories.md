@@ -4,7 +4,7 @@ The status is the current, specific `status` of the element, e.g. `DEVICE MISSIN
 
 **Note** when an element is disabled, it will retain its original `status`, but the `statusCategory` will be `DISABLEMENT` regardless. 
 
-Following is a list of `statusCategory` and the `status`es that are mapped to that category. This is a prioritized list (just like on the actual fire panel). This means that status categories higher on this list take precedence over lower items. If an installation has an element with `statusCategory: DIRTY` and another with `statusCategory: FIRE`, the installation status will be `FIRE`. 
+Following is a list of `statusCategory` and the `status`es that are mapped to that category. This is a prioritized list. This means that status categories higher on this list take precedence over lower items. If an installation has an element with `statusCategory: DIRTY` and another with `statusCategory: FIRE`, the installation status will be `FIRE`. 
 
 ## FIRE
 
