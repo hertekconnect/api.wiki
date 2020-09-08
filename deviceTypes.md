@@ -43,8 +43,16 @@ This means the device type cannot be determined because the address is double us
 * `BEACON`
 This is a flash light 
 * `MULTI HEAT`
-
+This is a multi temperature detector
 * `RATE OF RISE HEAT`
+
+This is a temperature differential detector 
 * `FLAME`
+
+This is a flame detector
 * `INPUT`
+
+This is an input 
 * `SENSOR`
+
+This is a sensor
