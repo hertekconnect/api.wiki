@@ -1,6 +1,4 @@
-A fire system exists out of different elements. Each element is characterized by a device type. This page shows a list of possible device types that can be present in a fire installation. 
-
-## Device Types
+A fire installations exists out of elements that are characterized by a device type. This page shows a list of possible device types that can be present in a fire installation. 
 In some cases the device type should be complemented by the element name, this combination makes sense to a user.  
 
 * `UNKNOWN_DEVICE`
