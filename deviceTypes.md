@@ -1,5 +1,5 @@
 A fire installations exists out of elements that are characterized by a device type. This page shows a list of possible device types that can be present in a fire installation. 
-In some cases the device type should be complemented by the element name, this combination makes sense to a user.  
+In some cases the device type can be complemented by the element name to make it clear to a user what the exact function of the element is.
 
 * `UNKNOWN_DEVICE`
 
