@@ -7,7 +7,7 @@ The status is the current, specific `status` of the element, e.g. `DEVICE MISSIN
 Following is a list of `statusCategory` and the `status`es that are mapped to that category. This is a prioritized list. This means that status categories higher on this list take precedence over lower items. If an installation has an element with `statusCategory: DIRTY` and another with `statusCategory: FIRE`, the installation status will be `FIRE`. 
 
 ## FIRE
-A fire alarm can be triggered by a detector or by someone pushing the "ontruiming" button on the fire panel. 
+A fire alarm can be triggered by a detector. 
 
  * `FIRE_ALARM`
  * `FIRE_EVACUATE`
