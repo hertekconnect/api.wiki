@@ -85,7 +85,7 @@ A supervisory warning is a warning outside of the fire system, i.e. water level 
  * `SUPERVISORY`
 
 ## DISABLEMENT
-This statuscategory means that outputs, elements, groups of zones are disabled. It might look like the status of disabled elements are still functioning, but the fire system does not react to it or show this status except for the status: fire. So for al statusses (except fire) the following behaviour is expected: if an element with a malfunctioning status is disabled, the malfunction led on the fire panel goes off. If this element is enabled the malfunction status will appear again. In contrast: If an element in status "fire" is disabled, the statuscategory is still fire. This is the case till the status "fire" is changed by a reset.     
+This statuscategory means that outputs, elements, groups of zones are disabled. It might look like the status of disabled elements are still functioning, but the fire system does not react to it or show this status except for the status "fire". So for all states (except fire) the following behaviour is expected: if an element with a malfunctioning status is disabled, the malfunction led on the fire panel goes off. If this element is enabled the malfunction status will appear again. In contrast: If an element in status "fire" is disabled, the statuscategory is still fire. This is the case till the status "fire" is changed by a reset.      
 
  * `GROUP_DISABLE`
  * `DEVICE DISABLE`
