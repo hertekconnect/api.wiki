@@ -2,8 +2,6 @@ This pages gives you a high level overview of different entities present in the 
 
 In order to understand different attributes for each entity, knowledge about Hertek Fire Panels can be useful. 
 
-_TODO: Create a diagram_
-
 ## Installation and Nodes
 
 An installation refers to a single fire panel installation. An installation may physically be comprised of multiple panels (nodes) linked together. Sometimes, the panel is connected with a BMI, which is also identified as a node. 
