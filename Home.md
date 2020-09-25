@@ -6,4 +6,4 @@ Welcome to the Hertek Connect API Wiki.
  * [[Webhooks]]
  * [[Rate Limiting]]
  * [[Status Categories]]
- * [[deviceTypes]]
+ * [[Device Types]]
