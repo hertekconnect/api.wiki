@@ -9,9 +9,7 @@ When an event happens, we'll post a message in JSON to the URL endpoint you defi
 ## Managing webhooks
 
 You can manage your webhooks through the Connect Link REST API. This makes it easy to manage webhooks from your own software. You can 
-find details information about this REST API in the Hertek Connect Link API Specification.
-
- * TODO: Link to definitive Hertek Connect Webhook API docs
+find details information about this REST API in the [Hertek Connect Link API Specification](https://api.hertekconnect.nl/api-docs/swagger-ui/index.html?configUrl=/api-docs/swagger-config#/Webhooks).
 
 ## Security
 
@@ -77,6 +75,12 @@ The body of the POST request to your endpoint will contain a JSON encoded payloa
 If you want to give these notification a try without creating a webhook endpoint just yet, we can recommend [HookBin](https://hookbin.com). HookBin allows you to receive webhook notifications and log the data contained in it. Make sure to create a **private** HookBin, as your notifications may contain sensitive information about your installation and elements. 
 
 Hertek Connect provides a REST API to manager your webhooks. They're defined per installation. If you want to receive notifications for multiple installations, you need to create a webhook for each of them. Additionally, webhooks are scoped to your account. This means you will not see the webhooks defined by any other integrator account on that same installation.
+
+The payload for tests is much simpler:
+
+```
+{ "status": "TEST" }
+```
 
 # Webhook Events
 
