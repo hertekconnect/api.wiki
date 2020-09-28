@@ -7,3 +7,4 @@ Welcome to the Hertek Connect API Wiki.
  * [[Rate Limiting]]
  * [[Status Categories]]
  * [[Device Types]]
+ * [[Token Rotation]]
